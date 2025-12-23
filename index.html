@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>MarketTochka Gifts</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+body {
+  background:#0f0f0f;
+  color:#fff;
+  font-family:Arial;
+  padding:20px;
+}
+.gift {
+  background:#1f1f1f;
+  padding:15px;
+  border-radius:10px;
+  margin-bottom:10px;
+}
+</style>
+</head>
+<body>
+
+<h2>🎁 Выберите подарок</h2>
+
+<div class="gift" onclick="sendGift('Premium 1 месяц')">👑 Premium 1 месяц</div>
+<div class="gift" onclick="sendGift('Промокод')">🎟 Промокод</div>
+<div class="gift" onclick="sendGift('Секретный бонус')">🎁 Секретный бонус</div>
+
+<script>
+const tg = window.Telegram.WebApp;
+tg.expand();
+
+function sendGift(gift) {
+  tg.sendData(JSON.stringify({
+    gift: gift,
+    user: tg.initDataUnsafe.user
+  }));
+}
+</script>
+
+</body>
+</html>
